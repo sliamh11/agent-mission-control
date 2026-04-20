@@ -13,7 +13,7 @@ export function usePlayback(steps: ExecutionStep[]) {
     isPlaying: false,
     speed: 1,
   });
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const currentStep = state.currentIndex >= 0 ? steps[state.currentIndex] : null;
   const isAtEnd = state.currentIndex >= steps.length - 1;

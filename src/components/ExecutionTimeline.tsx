@@ -47,12 +47,12 @@ export function ExecutionTimeline({ steps, currentIndex, onStepClick, accentColo
             onClick={() => onStepClick(i)}
             className={`w-full text-left px-3 py-2 rounded-lg transition-all flex items-start gap-2.5 cursor-pointer ${
               isActive
-                ? 'bg-white/10 ring-1'
+                ? 'bg-white/10'
                 : isPast
                   ? 'bg-white/[0.03] opacity-70'
                   : 'opacity-30'
             }`}
-            style={isActive ? { ringColor: accentColor } : undefined}
+            style={isActive ? { borderColor: accentColor, boxShadow: `0 0 0 1px ${accentColor}` } : undefined}
           >
             <span className="text-base leading-none mt-0.5 shrink-0">
               {stepIcons[step.type]}
